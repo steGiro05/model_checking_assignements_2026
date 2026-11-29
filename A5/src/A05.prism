@@ -16,12 +16,12 @@ const V_max = 10;             // maximum number of voter groups per constituency
 const int MAJ = 4;    // majority -- cannot use division for parsing problems, tune manually
 
 // voter groups per constituency (each must be <= V_max)
-const int voters_1 = 7;
-const int voters_2 = 7;
+const int voters_1 = 9;
+const int voters_2 = 3;
 const int voters_3 = 7;
 const int voters_4 = 7;
-const int voters_5 = 7;
-const int voters_6 = 7;
+const int voters_5 = 5;
+const int voters_6 = 3;
 
 // Party a = labour, b = conservatives, c = reform
 // base vote shares per constituency (no pact): tune here, pc_i = 1 - pa_i - pb_i
