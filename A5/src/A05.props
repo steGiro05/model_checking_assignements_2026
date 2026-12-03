@@ -1,19 +1,49 @@
-filter (print,Pmax=? [F( majority_winner>0 & majority_winner=winner) ],turn=1 & va + vb + vc =0)
-filter (print, Pmax=? [ F "mw_in_gov" ], turn=1 & va+vb+vc=0)
-filter (print, Pmax=? [F (winner!=0 & majority_winner>0)], turn=1 & va+vb+vc=0)
+// Max probability of eventually hung parliament
+Pmax=? [ F (winner=7) ]
 
-filter (print,Pmax=? [F( popular_winner>0 & popular_winner=winner) ],turn=1 & va + vb + vc =0)
-filter (print, Pmax=? [ F "pw_in_gov" ], turn=1 & va+vb+vc=0)
-filter (print, Pmax=? [F (winner!=0 & popular_winner>0)], turn=1 & va+vb+vc=0)
+// Min probability of eventually hung parliament
+Pmin=? [ F (winner=7) ]
 
-Pmax=? [F(winner=7)]
-Pmin=? [F(winner=7)]
+// Probability, printed for any alliance, of the popular winner being in government
+filter(print, Pmax=? [ F "pw_in_gov" ], turn=1&va+vb+vc=0)
 
-Pmax=? [F(winner=1)]
-Pmax=? [F(winner=2)]
-Pmax=? [F(winner=3)]
+// Probability, printed for any alliance, of the popular winner being alone in government
+filter(print, Pmax=? [ F (popular_winner>0&popular_winner=winner) ], turn=1&va+vb+vc=0)
+
+// Probability, printed for any alliance, of the majority winner existing (winner!=0 is true only in the final state, while majority_winner>0 can be true before that)
+filter(print, Pmax=? [ F (winner!=0&majority_winner>0) ], turn=1&va+vb+vc=0)
+
+// Probability of the majority winner to be in government
+filter(print, Pmax=? [ F "mw_in_gov" ], turn=1&va+vb+vc=0)
+
+// Probability of the majority winner to be alone in government
+filter(print, Pmax=? [ F (majority_winner>0&majority_winner=winner) ], turn=1&va+vb+vc=0)
+
+// Party a in government
+Pmax=? [ F (winner=1|winner=4|winner=5) ]
+
+// Party a in government
+Pmin=? [ F (winner=1|winner=4|winner=5) ]
+
+// Party b in government
+Pmax=? [ F (winner=2|winner=4|winner=6) ]
+
+// Party b in government
+Pmin=? [ F (winner=2|winner=4|winner=6) ]
+
+// Party c in government
+Pmax=? [ F (winner=3|winner=5|winner=6) ]
+
+// Party c in government
+Pmin=? [ F (winner=3|winner=5|winner=6) ]
+
+// Party a alone in government
+Pmax=? [ F (winner=1) ]
+
+// Party b alone in government
+Pmax=? [ F (winner=2) ]
+
+// Party c alone in government
+Pmax=? [ F (winner=3) ]
 
 
-Pmax=? [F(winner=1 | winner=4 | winner=5)]
-Pmax=? [F(winner=2 | winner=4 | winner=6)]
-Pmax=? [F(winner=3 | winner=5 | winner=6)]
